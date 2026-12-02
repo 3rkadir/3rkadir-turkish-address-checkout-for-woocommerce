@@ -1,0 +1,1 @@
+Tax offices (data/vergi-daireleri.json): Gelir Idaresi Baskanligi "Defterdarlik ve Vergi Daireleri Listesi", 2026-06-18; 860 entries, keyed by folded province name.
