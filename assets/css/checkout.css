@@ -1,0 +1,117 @@
+/* Classic checkout */
+.wctas-city-field,
+.wctas-district-field { box-sizing: border-box; }
+.wctas-neighborhood-field { clear: both; width: 100%; }
+.wctas-city-field select,
+.wctas-district-field select,
+.wctas-neighborhood-field select {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 38px 10px 12px;
+    border: 1px solid #8c8f94;
+    border-radius: 4px;
+    background-color: #fff;
+    color: #2c3338;
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+/* Open address: wide 3-row text area (classic checkout) */
+.woocommerce form .form-row textarea.wctas-address-textarea,
+textarea.wctas-address-textarea {
+    display: block;
+    width: 100%;
+    min-height: 96px;
+    padding: 10px 12px;
+    box-sizing: border-box;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+    .wctas-city-field,
+    .wctas-district-field { float: none !important; width: 100% !important; }
+}
+
+/* Türkiye İl İlçe Mahalle Eklentisi – checkout styles (classic + Checkout Block). */
+:root {
+	/* Follow the theme (block themes expose these presets); fall back to neutral values. */
+	--wctas-bg: var(--wp--preset--color--base, #fff);
+	--wctas-fg: var(--wp--preset--color--contrast, #1f2937);
+	--wctas-muted: color-mix(in srgb, var(--wctas-fg) 60%, transparent);
+	--wctas-line: color-mix(in srgb, var(--wctas-fg) 35%, transparent);
+	--wctas-accent: var(--wp--preset--color--primary, #2563eb);
+	--wctas-soft: color-mix(in srgb, var(--wctas-accent) 12%, var(--wctas-bg));
+	--wctas-danger: #cc1818;
+	--wctas-radius: 4px;
+	--wctas-shadow: 0 8px 24px rgba(0, 0, 0, .18);
+}
+
+/* Native select stays in the DOM (source of truth) but is visually replaced. */
+.wctas-native { position: absolute !important; width: 1px; height: 1px; opacity: 0; pointer-events: none; overflow: hidden; }
+
+.wctas-combo { position: relative; width: 100%; }
+.wctas-combo-btn {
+	display: block; width: 100%; min-height: 44px; padding: 10px 36px 10px 12px; text-align: left;
+	background: var(--wctas-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%236b7280' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center;
+	color: var(--wctas-fg); border: 1px solid var(--wctas-line); border-radius: var(--wctas-radius);
+	font: inherit; line-height: 1.3; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+	transition: border-color .15s, box-shadow .15s;
+}
+.wctas-combo-btn:hover:not(:disabled) { border-color: var(--wctas-accent); }
+.wctas-combo-btn:focus-visible, .wctas-combo.is-open .wctas-combo-btn { outline: 0; border-color: var(--wctas-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--wctas-accent) 25%, transparent); }
+.wctas-combo-btn.is-placeholder { color: var(--wctas-muted); }
+.wctas-combo-btn:disabled { opacity: .55; cursor: not-allowed; }
+
+.wctas-combo-panel {
+	position: absolute; z-index: 9999; left: 0; right: 0; top: calc(100% + 4px);
+	background: var(--wctas-bg); border: 1px solid var(--wctas-line); border-radius: var(--wctas-radius); box-shadow: var(--wctas-shadow);
+}
+.wctas-combo-panel[hidden] { display: none; }
+.wctas-combo-head { display: flex; gap: 6px; padding: 8px; border-bottom: 1px solid var(--wctas-line); }
+.wctas-combo-search {
+	flex: 1; min-width: 0; height: 40px; padding: 0 10px; margin: 0; font: inherit; color: var(--wctas-fg);
+	background: var(--wctas-bg); border: 1px solid var(--wctas-line); border-radius: 6px;
+}
+.wctas-combo-search:focus { outline: 0; border-color: var(--wctas-accent); }
+.wctas-combo-close { display: none; width: 40px; height: 40px; padding: 0; font-size: 22px; line-height: 1; color: var(--wctas-muted); background: none; border: 0; cursor: pointer; }
+.wctas-combo-list { max-height: 260px; margin: 0; padding: 4px; overflow-y: auto; list-style: none; overscroll-behavior: contain; }
+.wctas-combo-list li { margin: 0; padding: 10px 12px; border-radius: 6px; color: var(--wctas-fg); cursor: pointer; list-style: none; }
+.wctas-combo-list li.is-active { background: var(--wctas-soft); }
+.wctas-combo-list li.is-selected { font-weight: 600; color: var(--wctas-accent); }
+.wctas-combo-list li.wctas-combo-empty { color: var(--wctas-muted); cursor: default; }
+
+/* Phones: the list becomes a bottom sheet. */
+@media (max-width: 600px) {
+	.wctas-combo.is-open .wctas-combo-panel {
+		position: fixed; left: 0; right: 0; top: auto; bottom: 0; border-radius: 16px 16px 0 0; border-width: 1px 0 0;
+		max-height: 75vh; display: flex; flex-direction: column;
+	}
+	.wctas-combo.is-open .wctas-combo-panel[hidden] { display: none; }
+	.wctas-combo.is-open .wctas-combo-list { max-height: none; flex: 1; }
+	.wctas-combo-close { display: block; }
+	.wctas-combo-search { font-size: 16px; } /* no iOS zoom */
+}
+
+/* Classic checkout: two columns when enabled by the theme width. */
+.woocommerce form .form-row .wctas-combo { display: block; }
+.woocommerce form .form-row.woocommerce-invalid .wctas-combo-btn,
+.wctas-invalid .wctas-combo-btn,
+.wctas-invalid input { border-color: var(--wctas-danger); }
+.wctas-err { margin-top: 4px; font-size: .85em; color: var(--wctas-danger); }
+
+/* Checkout Block: fields reuse WooCommerce's own markup and classes, so they look exactly like the core fields. */
+.wctas-block-offscreen { position: absolute !important; width: 1px; height: 1px; margin: 0 !important; padding: 0 !important; overflow: hidden; clip: rect(0 0 0 0); opacity: 0; pointer-events: none; }
+.wctas-block-controls { display: contents; }
+.wctas-block-controls[style*="display: none"] { display: none; }
+.wctas-wcfield select:disabled { opacity: .6; }
+
+/* Invoice details */
+.wctas-invoice { margin: 16px 0 0; padding: 14px 0 0; border: 0; border-top: 1px solid var(--wctas-line); border-radius: 0; background: var(--wctas-bg); color: var(--wctas-fg); }
+.wctas-invoice-title { margin: 0 0 10px; font-weight: 600; }
+.wctas-seg { display: inline-flex; margin: 0 0 12px; padding: 3px; gap: 3px; background: var(--wctas-soft); border-radius: 10px; }
+.wctas-seg button { padding: 8px 16px; font: inherit; color: var(--wctas-fg); background: transparent; border: 0; border-radius: 8px; cursor: pointer; }
+.wctas-seg button.is-on { background: var(--wctas-accent); color: #fff; }
+.wctas-seg button:focus-visible { outline: 2px solid var(--wctas-accent); outline-offset: 2px; }
+@media (max-width: 600px) { 
+@media (prefers-reduced-motion: reduce) { .wctas-combo-btn { transition: none; } }
