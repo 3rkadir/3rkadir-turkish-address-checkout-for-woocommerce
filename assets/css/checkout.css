@@ -33,7 +33,7 @@ textarea.wctas-address-textarea {
     .wctas-district-field { float: none !important; width: 100% !important; }
 }
 
-/* Türkiye İl İlçe Mahalle Eklentisi – checkout styles (classic + Checkout Block). */
+/* 3r-Türkiye, İl, İlçe Seçme Eklentisi – checkout styles (classic + Checkout Block). */
 :root {
 	/* Follow the theme (block themes expose these presets); fall back to neutral values. */
 	--wctas-bg: var(--wp--preset--color--base, #fff);

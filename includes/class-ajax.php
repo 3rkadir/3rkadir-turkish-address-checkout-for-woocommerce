@@ -30,7 +30,7 @@ class WCTAS_Ajax {
 		check_ajax_referer( 'wctas_checkout_nonce', 'nonce' );
 		$city_id = isset( $_GET['city_id'] ) ? absint( wp_unslash( $_GET['city_id'] ) ) : 0;
 		if ( ! $city_id ) {
-			wp_send_json_error( array( 'message' => __( 'Geçersiz il seçimi.', 'turkiye-adres-sistemi-for-woocommerce' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'Geçersiz il seçimi.', '3rkadir-turkish-address-checkout-for-woocommerce' ) ), 400 );
 		}
 		global $wpdb;
 		$table = WCTAS_Install::table( 'districts' );
@@ -44,7 +44,7 @@ class WCTAS_Ajax {
 		check_ajax_referer( 'wctas_checkout_nonce', 'nonce' );
 		$district_id = isset( $_GET['district_id'] ) ? absint( wp_unslash( $_GET['district_id'] ) ) : 0;
 		if ( ! $district_id ) {
-			wp_send_json_error( array( 'message' => __( 'Geçersiz ilçe seçimi.', 'turkiye-adres-sistemi-for-woocommerce' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'Geçersiz ilçe seçimi.', '3rkadir-turkish-address-checkout-for-woocommerce' ) ), 400 );
 		}
 		global $wpdb;
 		$table = WCTAS_Install::table( 'neighborhoods' );

@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name: Türkiye İl İlçe Mahalle Eklentisi
- * Description: Turkish province, district and neighborhood selection with a single street address field for the WooCommerce checkout.
- * Version: 1.3.8
+ * Plugin Name: 3r-Türkiye, İl, İlçe Seçme Eklentisi
+ * Description: Türkçe: WooCommerce ödeme sayfasına il, ilçe, mahalle seçimi, T.C. Kimlik/Vergi Kimlik No doğrulama ve otomatik vergi dairesi ekler. English: Turkish province, district and neighborhood selection, tax number validation and automatic tax office for the WooCommerce checkout.
+ * Version: 1.3.9
  * Requires at least: 6.2
  * Requires PHP: 8.1
  * Requires Plugins: woocommerce
@@ -10,13 +10,21 @@
  * Author: 3rkadir
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain: turkiye-adres-sistemi-for-woocommerce
+ * Text Domain: 3rkadir-turkish-address-checkout-for-woocommerce
  * Domain Path: /languages
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'WCTAS_VERSION', '1.3.5' );
+// The plugin was renamed (new slug). If the old copy is still active, stay out of its way instead of redeclaring its classes.
+if ( defined( 'WCTAS_VERSION' ) ) {
+	add_action( 'admin_notices', static function (): void {
+		echo '<div class="notice notice-warning"><p>' . esc_html__( 'Eski sürüm hâlâ etkin. Lütfen eski "Türkiye İl İlçe Mahalle Eklentisi" eklentisini devre dışı bırakıp silin (ayarlar ve adres verisi korunur). / The old version is still active. Please deactivate and delete the old plugin (settings and address data are kept).', '3rkadir-turkish-address-checkout-for-woocommerce' ) . '</p></div>';
+	} );
+	return;
+}
+
+define( 'WCTAS_VERSION', '1.3.9' );
 // Version of the bundled CSV data. Bump only when data/turkiye-il-ilce-mahalle.csv changes
 // (a re-import of ~32.000 rows is triggered when this differs from the stored value).
 define( 'WCTAS_DATA_VERSION', '1.3.0' );

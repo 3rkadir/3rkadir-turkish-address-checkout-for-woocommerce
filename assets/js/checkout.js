@@ -1,4 +1,4 @@
-/* Türkiye İl İlçe Mahalle Eklentisi – checkout script (classic + Checkout Block). */
+/* 3r-Türkiye, İl, İlçe Seçme Eklentisi – checkout script (classic + Checkout Block). */
 (function ($) {
     'use strict';
     if (typeof wctasData === 'undefined') return;

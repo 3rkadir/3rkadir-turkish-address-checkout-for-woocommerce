@@ -66,7 +66,7 @@ class WCTAS_Order {
 			$result[ $key ] = $field;
 			if ( 'city' === $key ) {
 				$result['neighborhood'] = array(
-					'label'         => __( 'Mahalle', 'turkiye-adres-sistemi-for-woocommerce' ),
+					'label'         => __( 'Mahalle', '3rkadir-turkish-address-checkout-for-woocommerce' ),
 					'show'          => false,
 					'wrapper_class' => 'form-field-wide',
 				);
@@ -74,7 +74,7 @@ class WCTAS_Order {
 		}
 		if ( ! isset( $result['neighborhood'] ) ) {
 			$result['neighborhood'] = array(
-				'label'         => __( 'Mahalle', 'turkiye-adres-sistemi-for-woocommerce' ),
+				'label'         => __( 'Mahalle', '3rkadir-turkish-address-checkout-for-woocommerce' ),
 				'show'          => false,
 				'wrapper_class' => 'form-field-wide',
 			);
@@ -170,13 +170,13 @@ class WCTAS_Order {
 		}
 		$address1 = self::open_address( $neighborhood, (string) $order->{'get_' . $type . '_address_1'}() );
 		$address2 = (string) $order->{'get_' . $type . '_address_2'}();
-		echo '<p class="wctas-order-address"><strong>' . esc_html__( 'Türkiye Adres Bilgileri', 'turkiye-adres-sistemi-for-woocommerce' ) . '</strong><br>';
-		printf( '<strong>%s:</strong> %s<br>', esc_html__( 'İl', 'turkiye-adres-sistemi-for-woocommerce' ), esc_html( $city ) );
-		printf( '<strong>%s:</strong> %s<br>', esc_html__( 'İlçe', 'turkiye-adres-sistemi-for-woocommerce' ), esc_html( $district ) );
-		printf( '<strong>%s:</strong> %s<br>', esc_html__( 'Mahalle', 'turkiye-adres-sistemi-for-woocommerce' ), esc_html( $neighborhood ) );
-		printf( '<strong>%s:</strong> %s', esc_html__( 'Açık Adres', 'turkiye-adres-sistemi-for-woocommerce' ), esc_html( $address1 ) );
+		echo '<p class="wctas-order-address"><strong>' . esc_html__( 'Türkiye Adres Bilgileri', '3rkadir-turkish-address-checkout-for-woocommerce' ) . '</strong><br>';
+		printf( '<strong>%s:</strong> %s<br>', esc_html__( 'İl', '3rkadir-turkish-address-checkout-for-woocommerce' ), esc_html( $city ) );
+		printf( '<strong>%s:</strong> %s<br>', esc_html__( 'İlçe', '3rkadir-turkish-address-checkout-for-woocommerce' ), esc_html( $district ) );
+		printf( '<strong>%s:</strong> %s<br>', esc_html__( 'Mahalle', '3rkadir-turkish-address-checkout-for-woocommerce' ), esc_html( $neighborhood ) );
+		printf( '<strong>%s:</strong> %s', esc_html__( 'Açık Adres', '3rkadir-turkish-address-checkout-for-woocommerce' ), esc_html( $address1 ) );
 		if ( '' !== $address2 ) {
-			printf( '<br><strong>%s:</strong> %s', esc_html__( 'Adres Satırı 2', 'turkiye-adres-sistemi-for-woocommerce' ), esc_html( $address2 ) );
+			printf( '<br><strong>%s:</strong> %s', esc_html__( 'Adres Satırı 2', '3rkadir-turkish-address-checkout-for-woocommerce' ), esc_html( $address2 ) );
 		}
 		echo '</p>';
 	}

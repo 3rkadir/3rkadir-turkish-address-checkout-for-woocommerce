@@ -51,19 +51,19 @@ final class WCTAS_Invoice {
 	public static function problem( array $d ): ?array {
 		if ( 'corporate' === $d['type'] ) {
 			if ( strlen( $d['company'] ) < 2 ) {
-				return array( 'wctas_company_required', __( 'Lütfen firma ünvanını giriniz.', 'turkiye-adres-sistemi-for-woocommerce' ) );
+				return array( 'wctas_company_required', __( 'Lütfen firma ünvanını giriniz.', '3rkadir-turkish-address-checkout-for-woocommerce' ) );
 			}
 			if ( ! WCTAS_Validator::tax_office( $d['tax_office'] ) ) {
-				return array( 'wctas_tax_office_invalid', __( 'Lütfen vergi dairesini giriniz.', 'turkiye-adres-sistemi-for-woocommerce' ) );
+				return array( 'wctas_tax_office_invalid', __( 'Lütfen vergi dairesini giriniz.', '3rkadir-turkish-address-checkout-for-woocommerce' ) );
 			}
 			if ( ! WCTAS_Validator::vkn( $d['vkn'] ) ) {
-				return array( 'wctas_vkn_invalid', __( 'Geçerli bir Vergi Kimlik No (10 hane) giriniz.', 'turkiye-adres-sistemi-for-woocommerce' ) );
+				return array( 'wctas_vkn_invalid', __( 'Geçerli bir Vergi Kimlik No (10 hane) giriniz.', '3rkadir-turkish-address-checkout-for-woocommerce' ) );
 			}
 			return null;
 		}
 		if ( '' === $d['tckn'] ? self::tckn_required() : true ) {
 			if ( ! WCTAS_Validator::tckn( $d['tckn'] ) ) {
-				return array( 'wctas_tckn_invalid', __( 'Geçerli bir T.C. Kimlik No (11 hane) giriniz.', 'turkiye-adres-sistemi-for-woocommerce' ) );
+				return array( 'wctas_tckn_invalid', __( 'Geçerli bir T.C. Kimlik No (11 hane) giriniz.', '3rkadir-turkish-address-checkout-for-woocommerce' ) );
 			}
 		}
 		return null;
@@ -76,16 +76,16 @@ final class WCTAS_Invoice {
 			'tcknRequired' => self::tckn_required(),
 			'taxData'      => is_readable( WCTAS_PATH . 'data/vergi-daireleri.json' ),
 			'labels'       => array(
-				'title'      => __( 'Fatura Bilgileri', 'turkiye-adres-sistemi-for-woocommerce' ),
-				'individual' => __( 'Bireysel', 'turkiye-adres-sistemi-for-woocommerce' ),
-				'corporate'  => __( 'Kurumsal', 'turkiye-adres-sistemi-for-woocommerce' ),
-				'tckn'       => self::tckn_required() ? __( 'T.C. Kimlik No', 'turkiye-adres-sistemi-for-woocommerce' ) : __( 'T.C. Kimlik No (isteğe bağlı)', 'turkiye-adres-sistemi-for-woocommerce' ),
-				'company'    => __( 'Firma Ünvanı', 'turkiye-adres-sistemi-for-woocommerce' ),
-				'taxOffice'  => __( 'Vergi Dairesi', 'turkiye-adres-sistemi-for-woocommerce' ),
-				'vkn'        => __( 'Vergi Kimlik No (VKN)', 'turkiye-adres-sistemi-for-woocommerce' ),
-				'tcknErr'    => __( 'Geçerli bir T.C. Kimlik No (11 hane) giriniz.', 'turkiye-adres-sistemi-for-woocommerce' ),
-				'vknErr'     => __( 'Geçerli bir Vergi Kimlik No (10 hane) giriniz.', 'turkiye-adres-sistemi-for-woocommerce' ),
-				'requiredErr' => __( 'Bu alan zorunludur.', 'turkiye-adres-sistemi-for-woocommerce' ),
+				'title'      => __( 'Fatura Bilgileri', '3rkadir-turkish-address-checkout-for-woocommerce' ),
+				'individual' => __( 'Bireysel', '3rkadir-turkish-address-checkout-for-woocommerce' ),
+				'corporate'  => __( 'Kurumsal', '3rkadir-turkish-address-checkout-for-woocommerce' ),
+				'tckn'       => self::tckn_required() ? __( 'T.C. Kimlik No', '3rkadir-turkish-address-checkout-for-woocommerce' ) : __( 'T.C. Kimlik No (isteğe bağlı)', '3rkadir-turkish-address-checkout-for-woocommerce' ),
+				'company'    => __( 'Firma Ünvanı', '3rkadir-turkish-address-checkout-for-woocommerce' ),
+				'taxOffice'  => __( 'Vergi Dairesi', '3rkadir-turkish-address-checkout-for-woocommerce' ),
+				'vkn'        => __( 'Vergi Kimlik No (VKN)', '3rkadir-turkish-address-checkout-for-woocommerce' ),
+				'tcknErr'    => __( 'Geçerli bir T.C. Kimlik No (11 hane) giriniz.', '3rkadir-turkish-address-checkout-for-woocommerce' ),
+				'vknErr'     => __( 'Geçerli bir Vergi Kimlik No (10 hane) giriniz.', '3rkadir-turkish-address-checkout-for-woocommerce' ),
+				'requiredErr' => __( 'Bu alan zorunludur.', '3rkadir-turkish-address-checkout-for-woocommerce' ),
 			),
 		);
 	}
@@ -209,14 +209,14 @@ final class WCTAS_Invoice {
 		}
 		$rows = 'corporate' === $type
 			? array(
-				__( 'Fatura tipi', 'turkiye-adres-sistemi-for-woocommerce' )       => __( 'Kurumsal', 'turkiye-adres-sistemi-for-woocommerce' ),
-				__( 'Firma ünvanı', 'turkiye-adres-sistemi-for-woocommerce' )      => (string) $order->get_meta( '_billing_wctas_company' ),
-				__( 'Vergi dairesi', 'turkiye-adres-sistemi-for-woocommerce' )     => (string) $order->get_meta( '_billing_wctas_tax_office' ),
-				__( 'Vergi kimlik no', 'turkiye-adres-sistemi-for-woocommerce' )   => (string) $order->get_meta( '_billing_wctas_vkn' ),
+				__( 'Fatura tipi', '3rkadir-turkish-address-checkout-for-woocommerce' )       => __( 'Kurumsal', '3rkadir-turkish-address-checkout-for-woocommerce' ),
+				__( 'Firma ünvanı', '3rkadir-turkish-address-checkout-for-woocommerce' )      => (string) $order->get_meta( '_billing_wctas_company' ),
+				__( 'Vergi dairesi', '3rkadir-turkish-address-checkout-for-woocommerce' )     => (string) $order->get_meta( '_billing_wctas_tax_office' ),
+				__( 'Vergi kimlik no', '3rkadir-turkish-address-checkout-for-woocommerce' )   => (string) $order->get_meta( '_billing_wctas_vkn' ),
 			)
 			: array(
-				__( 'Fatura tipi', 'turkiye-adres-sistemi-for-woocommerce' )       => __( 'Bireysel', 'turkiye-adres-sistemi-for-woocommerce' ),
-				__( 'T.C. kimlik no', 'turkiye-adres-sistemi-for-woocommerce' )    => (string) $order->get_meta( '_billing_wctas_tckn' ),
+				__( 'Fatura tipi', '3rkadir-turkish-address-checkout-for-woocommerce' )       => __( 'Bireysel', '3rkadir-turkish-address-checkout-for-woocommerce' ),
+				__( 'T.C. kimlik no', '3rkadir-turkish-address-checkout-for-woocommerce' )    => (string) $order->get_meta( '_billing_wctas_tckn' ),
 			);
 		echo '<p class="wctas-order-address">';
 		foreach ( $rows as $label => $value ) {

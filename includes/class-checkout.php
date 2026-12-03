@@ -120,7 +120,7 @@ class WCTAS_Checkout {
 	/** Schema of the checkout extension data: one object per address type. */
 	public static function store_api_schema(): array {
 		$address = array(
-			'description' => __( 'Seçilen il, ilçe ve mahalle.', 'turkiye-adres-sistemi-for-woocommerce' ),
+			'description' => __( 'Seçilen il, ilçe ve mahalle.', '3rkadir-turkish-address-checkout-for-woocommerce' ),
 			'type'        => array( 'object', 'null' ),
 			'context'     => array( 'view', 'edit' ),
 		);
@@ -128,7 +128,7 @@ class WCTAS_Checkout {
 			'billing'  => $address,
 			'shipping' => $address,
 			'invoice'  => array(
-				'description' => __( 'Fatura bilgileri.', 'turkiye-adres-sistemi-for-woocommerce' ),
+				'description' => __( 'Fatura bilgileri.', '3rkadir-turkish-address-checkout-for-woocommerce' ),
 				'type'        => array( 'object', 'null' ),
 				'context'     => array( 'view', 'edit' ),
 			),
@@ -253,19 +253,19 @@ class WCTAS_Checkout {
 			$province_key                      = $type . '_tr_province';
 			$fields[ $type ][ $province_key ] = array(
 				'type'         => 'select',
-				'label'        => __( 'İl', 'turkiye-adres-sistemi-for-woocommerce' ),
+				'label'        => __( 'İl', '3rkadir-turkish-address-checkout-for-woocommerce' ),
 				'required'     => 'yes' === $settings['require_city'],
 				'class'        => $horizontal ? array( 'form-row-first', 'wctas-city-field' ) : array( 'form-row-wide', 'wctas-city-field' ),
 				'input_class'  => array( 'wctas-city' ),
-				'options'      => array( '' => __( 'İl seçiniz', 'turkiye-adres-sistemi-for-woocommerce' ) ) + $cities,
+				'options'      => array( '' => __( 'İl seçiniz', '3rkadir-turkish-address-checkout-for-woocommerce' ) ) + $cities,
 				'autocomplete' => 'address-level1',
 				'priority'     => 41,
 			);
 
 			if ( isset( $fields[ $type ][ $city ] ) ) {
 				$fields[ $type ][ $city ]['type']        = 'select';
-				$fields[ $type ][ $city ]['options']     = array( '' => __( 'Önce il seçiniz', 'turkiye-adres-sistemi-for-woocommerce' ) );
-				$fields[ $type ][ $city ]['label']       = __( 'İlçe', 'turkiye-adres-sistemi-for-woocommerce' );
+				$fields[ $type ][ $city ]['options']     = array( '' => __( 'Önce il seçiniz', '3rkadir-turkish-address-checkout-for-woocommerce' ) );
+				$fields[ $type ][ $city ]['label']       = __( 'İlçe', '3rkadir-turkish-address-checkout-for-woocommerce' );
 				$fields[ $type ][ $city ]['class']       = $horizontal ? array( 'form-row-last', 'wctas-district-field' ) : array( 'form-row-wide', 'wctas-district-field' );
 				$fields[ $type ][ $city ]['input_class'] = array( 'wctas-district' );
 				$fields[ $type ][ $city ]['priority']    = 42;
@@ -275,19 +275,19 @@ class WCTAS_Checkout {
 			$neighborhood_key                      = $type . '_neighborhood';
 			$fields[ $type ][ $neighborhood_key ] = array(
 				'type'        => 'select',
-				'label'       => __( 'Mahalle', 'turkiye-adres-sistemi-for-woocommerce' ),
+				'label'       => __( 'Mahalle', '3rkadir-turkish-address-checkout-for-woocommerce' ),
 				'required'    => 'yes' === $settings['require_neighborhood'],
 				'class'       => array( 'form-row-wide', 'wctas-neighborhood-field' ),
 				'input_class' => array( 'wctas-neighborhood' ),
-				'options'     => array( '' => __( 'Önce ilçe seçiniz', 'turkiye-adres-sistemi-for-woocommerce' ) ),
+				'options'     => array( '' => __( 'Önce ilçe seçiniz', '3rkadir-turkish-address-checkout-for-woocommerce' ) ),
 				'priority'    => 43,
 			);
 
 			// Single main address box. Neighborhood is stored separately; address_1 holds only the open address.
 			if ( isset( $fields[ $type ][ $address ] ) ) {
 				$fields[ $type ][ $address ]['priority']    = 50;
-				$fields[ $type ][ $address ]['label']       = __( 'Açık Adres', 'turkiye-adres-sistemi-for-woocommerce' );
-				$fields[ $type ][ $address ]['placeholder'] = __( 'Sokak, cadde, bina no, apartman, daire no', 'turkiye-adres-sistemi-for-woocommerce' );
+				$fields[ $type ][ $address ]['label']       = __( 'Açık Adres', '3rkadir-turkish-address-checkout-for-woocommerce' );
+				$fields[ $type ][ $address ]['placeholder'] = __( 'Sokak, cadde, bina no, apartman, daire no', '3rkadir-turkish-address-checkout-for-woocommerce' );
 				$fields[ $type ][ $address ]['class']       = array( 'form-row-wide' );
 				// Open address is longer than a street line: wider, 3-row text area.
 				$fields[ $type ][ $address ]['type']              = 'textarea';
@@ -300,7 +300,7 @@ class WCTAS_Checkout {
 				unset( $fields[ $type ][ $address2 ] );
 			} elseif ( isset( $fields[ $type ][ $address2 ] ) ) {
 				$fields[ $type ][ $address2 ]['priority']    = 60;
-				$fields[ $type ][ $address2 ]['label']       = __( 'Adres satırı 2 (isteğe bağlı)', 'turkiye-adres-sistemi-for-woocommerce' );
+				$fields[ $type ][ $address2 ]['label']       = __( 'Adres satırı 2 (isteğe bağlı)', '3rkadir-turkish-address-checkout-for-woocommerce' );
 				$fields[ $type ][ $address2 ]['label_class'] = array();
 				$fields[ $type ][ $address2 ]['required']    = false;
 				$fields[ $type ][ $address2 ]['class']       = array( 'form-row-wide' );
@@ -336,13 +336,13 @@ class WCTAS_Checkout {
 		// whenever the country is Turkey (it would rename the open address to "Sokak adresi" and move
 		// the district field after the address). Keep them identical to the plugin's own field layout.
 		$tr['city']      = $merge( isset( $tr['city'] ) ? $tr['city'] : null, array(
-			'label'    => __( 'İlçe', 'turkiye-adres-sistemi-for-woocommerce' ),
+			'label'    => __( 'İlçe', '3rkadir-turkish-address-checkout-for-woocommerce' ),
 			'priority' => 42,
 			'required' => 'yes' === $settings['require_district'],
 		) );
 		$tr['address_1'] = $merge( isset( $tr['address_1'] ) ? $tr['address_1'] : null, array(
-			'label'       => __( 'Açık Adres', 'turkiye-adres-sistemi-for-woocommerce' ),
-			'placeholder' => __( 'Sokak, cadde, bina no, apartman, daire no', 'turkiye-adres-sistemi-for-woocommerce' ),
+			'label'       => __( 'Açık Adres', '3rkadir-turkish-address-checkout-for-woocommerce' ),
+			'placeholder' => __( 'Sokak, cadde, bina no, apartman, daire no', '3rkadir-turkish-address-checkout-for-woocommerce' ),
 			'priority'    => 50,
 		) );
 		if ( 'yes' !== $settings['show_postcode'] ) {
@@ -352,7 +352,7 @@ class WCTAS_Checkout {
 			$tr['address_2'] = $merge( isset( $tr['address_2'] ) ? $tr['address_2'] : null, array( 'required' => false, 'hidden' => true ) );
 		} else {
 			$tr['address_2'] = $merge( isset( $tr['address_2'] ) ? $tr['address_2'] : null, array(
-				'label'       => __( 'Adres satırı 2 (isteğe bağlı)', 'turkiye-adres-sistemi-for-woocommerce' ),
+				'label'       => __( 'Adres satırı 2 (isteğe bağlı)', '3rkadir-turkish-address-checkout-for-woocommerce' ),
 				'placeholder' => '',
 				'priority'    => 60,
 				'required'    => false,
@@ -515,19 +515,19 @@ class WCTAS_Checkout {
 			'saved'   => $blocks ? (object) self::session_entries() : (object) array(),
 			'customer' => (object) self::customer_selection(),
 			'labels'  => array(
-				'city'         => __( 'İl seçiniz', 'turkiye-adres-sistemi-for-woocommerce' ),
-				'district'     => __( 'İlçe seçiniz', 'turkiye-adres-sistemi-for-woocommerce' ),
-				'neighborhood' => __( 'Mahalle seçiniz', 'turkiye-adres-sistemi-for-woocommerce' ),
-				'loading'      => __( 'Yükleniyor…', 'turkiye-adres-sistemi-for-woocommerce' ),
-				'empty'        => __( 'Kayıt bulunamadı', 'turkiye-adres-sistemi-for-woocommerce' ),
-				'taxPlaceholder' => __( 'Vergi dairesi seçiniz', 'turkiye-adres-sistemi-for-woocommerce' ),
-				'provinceLbl'  => __( 'İl', 'turkiye-adres-sistemi-for-woocommerce' ),
-				'districtLbl'  => __( 'İlçe', 'turkiye-adres-sistemi-for-woocommerce' ),
-				'neighborhoodLbl' => __( 'Mahalle', 'turkiye-adres-sistemi-for-woocommerce' ),
-				'districtErr'  => __( 'Lütfen ilçe seçiniz.', 'turkiye-adres-sistemi-for-woocommerce' ),
-				'search'       => __( 'Ara…', 'turkiye-adres-sistemi-for-woocommerce' ),
-				'noResult'     => __( 'Sonuç yok', 'turkiye-adres-sistemi-for-woocommerce' ),
-				'close'        => __( 'Kapat', 'turkiye-adres-sistemi-for-woocommerce' ),
+				'city'         => __( 'İl seçiniz', '3rkadir-turkish-address-checkout-for-woocommerce' ),
+				'district'     => __( 'İlçe seçiniz', '3rkadir-turkish-address-checkout-for-woocommerce' ),
+				'neighborhood' => __( 'Mahalle seçiniz', '3rkadir-turkish-address-checkout-for-woocommerce' ),
+				'loading'      => __( 'Yükleniyor…', '3rkadir-turkish-address-checkout-for-woocommerce' ),
+				'empty'        => __( 'Kayıt bulunamadı', '3rkadir-turkish-address-checkout-for-woocommerce' ),
+				'taxPlaceholder' => __( 'Vergi dairesi seçiniz', '3rkadir-turkish-address-checkout-for-woocommerce' ),
+				'provinceLbl'  => __( 'İl', '3rkadir-turkish-address-checkout-for-woocommerce' ),
+				'districtLbl'  => __( 'İlçe', '3rkadir-turkish-address-checkout-for-woocommerce' ),
+				'neighborhoodLbl' => __( 'Mahalle', '3rkadir-turkish-address-checkout-for-woocommerce' ),
+				'districtErr'  => __( 'Lütfen ilçe seçiniz.', '3rkadir-turkish-address-checkout-for-woocommerce' ),
+				'search'       => __( 'Ara…', '3rkadir-turkish-address-checkout-for-woocommerce' ),
+				'noResult'     => __( 'Sonuç yok', '3rkadir-turkish-address-checkout-for-woocommerce' ),
+				'close'        => __( 'Kapat', '3rkadir-turkish-address-checkout-for-woocommerce' ),
 			),
 		) );
 	}
@@ -565,10 +565,10 @@ class WCTAS_Checkout {
 			$district     = self::posted( $data, $type . '_city' );
 			$neighborhood = self::posted( $data, $type . '_neighborhood' );
 			if ( $province && $district && ! self::district_belongs_to_city( $district, $province ) ) {
-				$errors->add( 'wctas_district_' . $type, __( 'Seçilen ilçe, seçilen ile ait değil.', 'turkiye-adres-sistemi-for-woocommerce' ) );
+				$errors->add( 'wctas_district_' . $type, __( 'Seçilen ilçe, seçilen ile ait değil.', '3rkadir-turkish-address-checkout-for-woocommerce' ) );
 			}
 			if ( $district && $neighborhood && ! self::neighborhood_belongs_to_district( $neighborhood, $district ) ) {
-				$errors->add( 'wctas_neighborhood_' . $type, __( 'Seçilen mahalle, seçilen ilçeye ait değil.', 'turkiye-adres-sistemi-for-woocommerce' ) );
+				$errors->add( 'wctas_neighborhood_' . $type, __( 'Seçilen mahalle, seçilen ilçeye ait değil.', '3rkadir-turkish-address-checkout-for-woocommerce' ) );
 			}
 		}
 	}
@@ -696,19 +696,19 @@ class WCTAS_Checkout {
 				$neighborhood = self::legacy_prefix_neighborhood( (string) $order->{'get_' . $type . '_address_1'}(), $district );
 			}
 			if ( 'yes' === $settings['require_city'] && '' === $province ) {
-				self::block_error( 'wctas_province_required', __( 'Lütfen il seçiniz.', 'turkiye-adres-sistemi-for-woocommerce' ) );
+				self::block_error( 'wctas_province_required', __( 'Lütfen il seçiniz.', '3rkadir-turkish-address-checkout-for-woocommerce' ) );
 			}
 			if ( 'yes' === $settings['require_district'] && '' === $district ) {
-				self::block_error( 'wctas_district_required', __( 'Lütfen ilçe seçiniz.', 'turkiye-adres-sistemi-for-woocommerce' ) );
+				self::block_error( 'wctas_district_required', __( 'Lütfen ilçe seçiniz.', '3rkadir-turkish-address-checkout-for-woocommerce' ) );
 			}
 			if ( 'yes' === $settings['require_neighborhood'] && '' === $neighborhood ) {
-				self::block_error( 'wctas_neighborhood_required', __( 'Lütfen mahalle seçiniz.', 'turkiye-adres-sistemi-for-woocommerce' ) );
+				self::block_error( 'wctas_neighborhood_required', __( 'Lütfen mahalle seçiniz.', '3rkadir-turkish-address-checkout-for-woocommerce' ) );
 			}
 			if ( $province && $district && ! self::district_belongs_to_city( $district, $province ) ) {
-				self::block_error( 'wctas_district_invalid', __( 'Seçilen ilçe, seçilen ile ait değil.', 'turkiye-adres-sistemi-for-woocommerce' ) );
+				self::block_error( 'wctas_district_invalid', __( 'Seçilen ilçe, seçilen ile ait değil.', '3rkadir-turkish-address-checkout-for-woocommerce' ) );
 			}
 			if ( $district && $neighborhood && ! self::neighborhood_belongs_to_district( $neighborhood, $district ) ) {
-				self::block_error( 'wctas_neighborhood_invalid', __( 'Seçilen mahalle, seçilen ilçeye ait değil.', 'turkiye-adres-sistemi-for-woocommerce' ) );
+				self::block_error( 'wctas_neighborhood_invalid', __( 'Seçilen mahalle, seçilen ilçeye ait değil.', '3rkadir-turkish-address-checkout-for-woocommerce' ) );
 			}
 		}
 	}

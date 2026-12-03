@@ -1,6 +1,55 @@
 (function () {
     'use strict';
 
+    // ---- Tabs (remembered in the URL hash; the sticky save bar only shows on settings tabs).
+    var root = document.getElementById('wctas-admin');
+    if (root) {
+        var tabs = root.querySelectorAll('.wctas-tabs [data-tab]');
+        var panels = root.querySelectorAll('.wctas-panel');
+        var show = function (name) {
+            var found = false;
+            tabs.forEach(function (t) { if (t.getAttribute('data-tab') === name) found = true; });
+            if (!found) name = 'genel';
+            tabs.forEach(function (t) {
+                var on = t.getAttribute('data-tab') === name;
+                t.classList.toggle('is-active', on);
+                t.setAttribute('aria-selected', on ? 'true' : 'false');
+            });
+            panels.forEach(function (p) {
+                var on = p.getAttribute('data-panel') === name;
+                p.classList.toggle('is-active', on);
+                p.hidden = !on;
+            });
+            root.classList.toggle('is-data', name === 'veri');
+            root.classList.toggle('is-premium', name === 'premium');
+        };
+        tabs.forEach(function (t) {
+            t.addEventListener('click', function () {
+                var name = t.getAttribute('data-tab');
+                show(name);
+                if (window.history && window.history.replaceState) window.history.replaceState(null, '', '#' + name);
+            });
+        });
+        show((window.location.hash || '').replace('#', ''));
+
+        // ---- Live preview of the checkout field order.
+        var preview = document.getElementById('wctas-preview');
+        var on = function (key) {
+            var el = document.querySelector('input[name="settings[' + key + ']"]');
+            return !!(el && el.checked);
+        };
+        var paint = function () {
+            if (!preview) return;
+            preview.classList.toggle('is-horizontal', on('horizontal'));
+            var set = function (cls, visible) { var el = preview.querySelector(cls); if (el) el.classList.toggle('is-off', !visible); };
+            set('.wctas-pv-addr2', on('show_address_2'));
+            set('.wctas-pv-pc', on('show_postcode'));
+            set('.wctas-pv-inv', on('invoice'));
+        };
+        document.querySelectorAll('input[form="wctas-settings-form"]').forEach(function (el) { el.addEventListener('change', paint); });
+        paint();
+    }
+
     // ---- Add item form: show the parent selector that matches the record type.
     var type = document.getElementById('wctas_item_type');
     var city = document.querySelector('.wctas-parent-city');
