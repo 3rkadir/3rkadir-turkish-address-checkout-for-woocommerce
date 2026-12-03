@@ -1,6 +1,6 @@
 === 3r-Türkiye, İl, İlçe Seçme Eklentisi ===
 Contributors: 3rkadir
-Tags: woocommerce, turkey, address, checkout, tax number
+Tags: mahalle, türkiye, adres, ödeme, il ilçe
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 8.1
