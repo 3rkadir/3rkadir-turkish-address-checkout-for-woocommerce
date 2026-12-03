@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Türkiye İl İlçe Mahalle Eklentisi
  * Description: Turkish province, district and neighborhood selection with a single street address field for the WooCommerce checkout.
- * Version: 1.3.7
+ * Version: 1.3.8
  * Requires at least: 6.2
  * Requires PHP: 8.1
  * Requires Plugins: woocommerce
