@@ -1,6 +1,6 @@
 === Türkiye İl İlçe Mahalle Eklentisi ===
 Contributors: 3rkadir
-Tags: woocommerce, turkey, address, checkout, tax number
+Tags: mahalle, il ilçe, ödeme, türkiye, sokak
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 8.1
