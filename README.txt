@@ -4,7 +4,7 @@ Tags: woocommerce, turkey, address, checkout, tax number
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.3.10
+Stable tag: 1.3.12
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -86,6 +86,13 @@ No. Deleting the plugin removes only its settings. The province, district and ne
 Developer: 3rkadir — 3rkadir@gmail.com
 
 == Changelog ==
+
+= 1.3.12 =
+* Fix (classic checkout): the open address field is always full width of its row, even when the theme or WooCommerce's address script gives the row half-width classes.
+
+= 1.3.11 =
+* Fix (classic checkout): province on the left and district on the next row. The side-by-side layout now uses a two-column grid on the field wrapper instead of floats, so theme width rules cannot push the district below the province.
+* Fix: unclosed CSS block at the end of checkout.css.
 
 = 1.3.10 =
 * Fix: "İl ve ilçeyi yan yana göster" now holds on themes that override WooCommerce's form-row-first / form-row-last widths and after WooCommerce's address script re-applies field classes (classic checkout). The same setting now applies to the Checkout Block (province and district side by side, neighborhood full width; stacked on small screens).

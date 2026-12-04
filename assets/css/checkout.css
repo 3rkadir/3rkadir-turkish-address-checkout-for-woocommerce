@@ -16,9 +16,28 @@
     line-height: 1.4;
 }
 
-/* Province and district side by side (setting "İl ve ilçeyi yan yana göster"); stacked on small screens. */
-.woocommerce form .form-row.wctas-horizontal.wctas-city-field { float: left; clear: left; width: calc(50% - 6px); }
-.woocommerce form .form-row.wctas-horizontal.wctas-district-field { float: right; clear: none; width: calc(50% - 6px); }
+/* Province and district side by side (setting "İl ve ilçeyi yan yana göster").
+   A two-column grid on the field wrapper does not depend on the theme's float / width rules; floats are the fallback. */
+.woocommerce-billing-fields__field-wrapper:has(.wctas-horizontal),
+.woocommerce-shipping-fields__field-wrapper:has(.wctas-horizontal) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; align-items: start; }
+.woocommerce-billing-fields__field-wrapper:has(.wctas-horizontal) > .form-row,
+.woocommerce-shipping-fields__field-wrapper:has(.wctas-horizontal) > .form-row { float: none; clear: none; width: auto; min-width: 0; margin-left: 0; margin-right: 0; grid-column: 1 / -1; }
+.woocommerce-billing-fields__field-wrapper:has(.wctas-horizontal) > .form-row-first,
+.woocommerce-shipping-fields__field-wrapper:has(.wctas-horizontal) > .form-row-first { grid-column: 1; }
+.woocommerce-billing-fields__field-wrapper:has(.wctas-horizontal) > .form-row-last,
+.woocommerce-shipping-fields__field-wrapper:has(.wctas-horizontal) > .form-row-last { grid-column: 2; }
+.woocommerce-billing-fields__field-wrapper:has(.wctas-horizontal) > .clear,
+.woocommerce-shipping-fields__field-wrapper:has(.wctas-horizontal) > .clear { display: none; }
+@supports not selector(:has(*)) {
+    .woocommerce form .form-row.wctas-horizontal.wctas-city-field { float: left; clear: left; box-sizing: border-box; width: 48%; }
+    .woocommerce form .form-row.wctas-horizontal.wctas-district-field { float: right; clear: none; box-sizing: border-box; width: 48%; }
+}
+
+/* Open address: always the full width of its row, whatever the theme or WooCommerce's script does with the row classes. */
+.woocommerce form .form-row.wctas-address-field { float: none; clear: both; width: 100%; box-sizing: border-box; }
+.woocommerce-billing-fields__field-wrapper:has(.wctas-horizontal) > .wctas-address-field,
+.woocommerce-shipping-fields__field-wrapper:has(.wctas-horizontal) > .wctas-address-field { grid-column: 1 / -1; }
+.wctas-address-field .woocommerce-input-wrapper { display: block; width: 100%; }
 
 /* Open address: wide 3-row text area (classic checkout) */
 .woocommerce form .form-row textarea.wctas-address-textarea,
@@ -33,6 +52,8 @@ textarea.wctas-address-textarea {
 }
 
 @media (max-width: 480px) {
+    .woocommerce-billing-fields__field-wrapper:has(.wctas-horizontal) > .wctas-horizontal,
+    .woocommerce-shipping-fields__field-wrapper:has(.wctas-horizontal) > .wctas-horizontal { grid-column: 1 / -1; }
     .woocommerce form .form-row.wctas-horizontal.wctas-city-field,
     .woocommerce form .form-row.wctas-horizontal.wctas-district-field { float: none; clear: both; width: 100%; }
 }
@@ -120,5 +141,4 @@ textarea.wctas-address-textarea {
 .wctas-seg button { padding: 8px 16px; font: inherit; color: var(--wctas-fg); background: transparent; border: 0; border-radius: 8px; cursor: pointer; }
 .wctas-seg button.is-on { background: var(--wctas-accent); color: #fff; }
 .wctas-seg button:focus-visible { outline: 2px solid var(--wctas-accent); outline-offset: 2px; }
-@media (max-width: 600px) { 
 @media (prefers-reduced-motion: reduce) { .wctas-combo-btn { transition: none; } }

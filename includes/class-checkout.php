@@ -288,7 +288,7 @@ class WCTAS_Checkout {
 				$fields[ $type ][ $address ]['priority']    = 50;
 				$fields[ $type ][ $address ]['label']       = __( 'Açık Adres', '3rkadir-turkish-address-checkout-for-woocommerce' );
 				$fields[ $type ][ $address ]['placeholder'] = __( 'Sokak, cadde, bina no, apartman, daire no', '3rkadir-turkish-address-checkout-for-woocommerce' );
-				$fields[ $type ][ $address ]['class']       = array( 'form-row-wide' );
+				$fields[ $type ][ $address ]['class']       = array( 'form-row-wide', 'wctas-address-field' );
 				// Open address is longer than a street line: wider, 3-row text area.
 				$fields[ $type ][ $address ]['type']              = 'textarea';
 				$fields[ $type ][ $address ]['custom_attributes'] = array( 'rows' => 3, 'maxlength' => 300 );
@@ -303,7 +303,7 @@ class WCTAS_Checkout {
 				$fields[ $type ][ $address2 ]['label']       = __( 'Adres satırı 2 (isteğe bağlı)', '3rkadir-turkish-address-checkout-for-woocommerce' );
 				$fields[ $type ][ $address2 ]['label_class'] = array();
 				$fields[ $type ][ $address2 ]['required']    = false;
-				$fields[ $type ][ $address2 ]['class']       = array( 'form-row-wide' );
+				$fields[ $type ][ $address2 ]['class']       = array( 'form-row-wide', 'wctas-address-field' );
 			}
 
 			if ( 'yes' !== $settings['show_postcode'] ) {
@@ -346,6 +346,7 @@ class WCTAS_Checkout {
 			'label'       => __( 'Açık Adres', '3rkadir-turkish-address-checkout-for-woocommerce' ),
 			'placeholder' => __( 'Sokak, cadde, bina no, apartman, daire no', '3rkadir-turkish-address-checkout-for-woocommerce' ),
 			'priority'    => 50,
+			'class'       => array( 'form-row-wide', 'wctas-address-field' ),
 		) );
 		if ( 'yes' !== $settings['show_postcode'] ) {
 			$tr['postcode'] = $merge( isset( $tr['postcode'] ) ? $tr['postcode'] : null, array( 'required' => false, 'hidden' => true ) );
