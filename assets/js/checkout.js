@@ -557,7 +557,9 @@
         var $street = fStreet ? fStreet.$select : $();
         $.each(PROVINCES, function (_, n) { $province.append($('<option>', { value: n, text: n }).attr('data-id', String(PROV[n]))); });
 
-        var $wrap = $('<div class="wctas-block-controls"></div>').attr('data-type', type)
+        fNeighborhood.$wrap.addClass('wctas-full');
+        if (fStreet) fStreet.$wrap.addClass('wctas-full');
+        var $wrap = $('<div class="wctas-block-controls"></div>').toggleClass('wctas-h', !!D.horizontal).attr('data-type', type)
             .append(fProvince.$wrap, fDistrict.$wrap, fNeighborhood.$wrap);
         if (fStreet) $wrap.append(fStreet.$wrap);
         // Right above the open-address field, so the order reads: il > ilçe > mahalle > sokak > açık adres (bina, kapı no).

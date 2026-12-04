@@ -255,7 +255,7 @@ class WCTAS_Checkout {
 				'type'         => 'select',
 				'label'        => __( 'İl', '3rkadir-turkish-address-checkout-for-woocommerce' ),
 				'required'     => 'yes' === $settings['require_city'],
-				'class'        => $horizontal ? array( 'form-row-first', 'wctas-city-field' ) : array( 'form-row-wide', 'wctas-city-field' ),
+				'class'        => $horizontal ? array( 'form-row-first', 'wctas-city-field', 'wctas-horizontal' ) : array( 'form-row-wide', 'wctas-city-field' ),
 				'input_class'  => array( 'wctas-city' ),
 				'options'      => array( '' => __( 'İl seçiniz', '3rkadir-turkish-address-checkout-for-woocommerce' ) ) + $cities,
 				'autocomplete' => 'address-level1',
@@ -266,7 +266,7 @@ class WCTAS_Checkout {
 				$fields[ $type ][ $city ]['type']        = 'select';
 				$fields[ $type ][ $city ]['options']     = array( '' => __( 'Önce il seçiniz', '3rkadir-turkish-address-checkout-for-woocommerce' ) );
 				$fields[ $type ][ $city ]['label']       = __( 'İlçe', '3rkadir-turkish-address-checkout-for-woocommerce' );
-				$fields[ $type ][ $city ]['class']       = $horizontal ? array( 'form-row-last', 'wctas-district-field' ) : array( 'form-row-wide', 'wctas-district-field' );
+				$fields[ $type ][ $city ]['class']       = $horizontal ? array( 'form-row-last', 'wctas-district-field', 'wctas-horizontal' ) : array( 'form-row-wide', 'wctas-district-field' );
 				$fields[ $type ][ $city ]['input_class'] = array( 'wctas-district' );
 				$fields[ $type ][ $city ]['priority']    = 42;
 				$fields[ $type ][ $city ]['required']    = 'yes' === $settings['require_district'];
@@ -339,6 +339,8 @@ class WCTAS_Checkout {
 			'label'    => __( 'İlçe', '3rkadir-turkish-address-checkout-for-woocommerce' ),
 			'priority' => 42,
 			'required' => 'yes' === $settings['require_district'],
+			// WooCommerce's address script re-applies locale classes; keep the side-by-side layout setting.
+			'class'    => 'yes' === $settings['horizontal'] ? array( 'form-row-last', 'wctas-district-field', 'wctas-horizontal' ) : array( 'form-row-wide', 'wctas-district-field' ),
 		) );
 		$tr['address_1'] = $merge( isset( $tr['address_1'] ) ? $tr['address_1'] : null, array(
 			'label'       => __( 'Açık Adres', '3rkadir-turkish-address-checkout-for-woocommerce' ),
@@ -506,6 +508,7 @@ class WCTAS_Checkout {
 		wp_localize_script( 'wctas-checkout', 'wctasData', array(
 			'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 			'dataUrl' => WCTAS_URL . 'data/',
+			'horizontal' => 'yes' === self::settings()['horizontal'],
 			'invoice' => WCTAS_Invoice::js_config(),
 			'cities'  => (object) self::city_id_map(),
 			'nonce'   => wp_create_nonce( 'wctas_checkout_nonce' ),

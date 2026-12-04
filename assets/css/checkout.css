@@ -16,6 +16,10 @@
     line-height: 1.4;
 }
 
+/* Province and district side by side (setting "İl ve ilçeyi yan yana göster"); stacked on small screens. */
+.woocommerce form .form-row.wctas-horizontal.wctas-city-field { float: left; clear: left; width: calc(50% - 6px); }
+.woocommerce form .form-row.wctas-horizontal.wctas-district-field { float: right; clear: none; width: calc(50% - 6px); }
+
 /* Open address: wide 3-row text area (classic checkout) */
 .woocommerce form .form-row textarea.wctas-address-textarea,
 textarea.wctas-address-textarea {
@@ -28,9 +32,9 @@ textarea.wctas-address-textarea {
     line-height: 1.5;
 }
 
-@media (max-width: 600px) {
-    .wctas-city-field,
-    .wctas-district-field { float: none !important; width: 100% !important; }
+@media (max-width: 480px) {
+    .woocommerce form .form-row.wctas-horizontal.wctas-city-field,
+    .woocommerce form .form-row.wctas-horizontal.wctas-district-field { float: none; clear: both; width: 100%; }
 }
 
 /* 3r-Türkiye, İl, İlçe Seçme Eklentisi – checkout styles (classic + Checkout Block). */
@@ -102,7 +106,10 @@ textarea.wctas-address-textarea {
 
 /* Checkout Block: fields reuse WooCommerce's own markup and classes, so they look exactly like the core fields. */
 .wctas-block-offscreen { position: absolute !important; width: 1px; height: 1px; margin: 0 !important; padding: 0 !important; overflow: hidden; clip: rect(0 0 0 0); opacity: 0; pointer-events: none; }
-.wctas-block-controls { display: contents; }
+.wctas-block-controls { display: grid; grid-template-columns: 1fr; column-gap: 16px; width: 100%; }
+.wctas-block-controls.wctas-h { grid-template-columns: 1fr 1fr; }
+.wctas-block-controls .wctas-full { grid-column: 1 / -1; }
+@media (max-width: 480px) { .wctas-block-controls.wctas-h { grid-template-columns: 1fr; } }
 .wctas-block-controls[style*="display: none"] { display: none; }
 .wctas-wcfield select:disabled { opacity: .6; }
 

@@ -1,10 +1,10 @@
 === 3r-Türkiye, İl, İlçe Seçme Eklentisi ===
 Contributors: 3rkadir
-Tags: mahalle, türkiye, adres, ödeme, il ilçe
+Tags: woocommerce, turkey, address, checkout, tax number
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.3.9
+Stable tag: 1.3.10
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -86,6 +86,9 @@ No. Deleting the plugin removes only its settings. The province, district and ne
 Developer: 3rkadir — 3rkadir@gmail.com
 
 == Changelog ==
+
+= 1.3.10 =
+* Fix: "İl ve ilçeyi yan yana göster" now holds on themes that override WooCommerce's form-row-first / form-row-last widths and after WooCommerce's address script re-applies field classes (classic checkout). The same setting now applies to the Checkout Block (province and district side by side, neighborhood full width; stacked on small screens).
 
 = 1.3.9 =
 * Fix: "Sorry, you are not allowed to access this page" on the settings screen. Administrators can now open it even when the manage_woocommerce capability is missing (filter: wctas_capability); the page moves to Settings when WooCommerce's menu is not available.

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: 3r-Türkiye, İl, İlçe Seçme Eklentisi
  * Description: Türkçe: WooCommerce ödeme sayfasına il, ilçe, mahalle seçimi, T.C. Kimlik/Vergi Kimlik No doğrulama ve otomatik vergi dairesi ekler. English: Turkish province, district and neighborhood selection, tax number validation and automatic tax office for the WooCommerce checkout.
- * Version: 1.3.9
+ * Version: 1.3.10
  * Requires at least: 6.2
  * Requires PHP: 8.1
  * Requires Plugins: woocommerce
@@ -24,7 +24,7 @@ if ( defined( 'WCTAS_VERSION' ) ) {
 	return;
 }
 
-define( 'WCTAS_VERSION', '1.3.9' );
+define( 'WCTAS_VERSION', '1.3.10' );
 // Version of the bundled CSV data. Bump only when data/turkiye-il-ilce-mahalle.csv changes
 // (a re-import of ~32.000 rows is triggered when this differs from the stored value).
 define( 'WCTAS_DATA_VERSION', '1.3.0' );
